@@ -49,7 +49,12 @@ textarea{min-height:100px;resize:vertical}
 .starting-price-notice{line-height:1.15;overflow-wrap:break-word}
 .starting-price-notice[hidden]{display:none}
 .breakdown{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:15px 0;margin:20px 0}
-.row{display:flex;justify-content:space-between;gap:20px;padding:5px 0}
+.row{display:flex;justify-content:space-between;gap:16px;padding:5px 0;align-items:flex-start}
+.estimate-item{padding:10px 0}
+.estimate-item-label{flex:1;min-width:0;overflow-wrap:break-word}
+.estimate-item-detail{display:block;font-weight:400;margin-top:4px}
+.item-amount{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.breakdown-total{border-top:1px solid var(--border);margin-top:10px;padding-top:15px}
 .error{display:none;color:#7a081c;font-weight:700;margin-top:16px}
 footer{background:var(--charcoal);color:#f5eee3;padding:32px 0}
 footer a{color:white}
@@ -229,10 +234,8 @@ footer a{color:white}
     <p class="total starting-price-notice" id="startingPriceNotice" hidden>This is your starting price. Price may go up depending on your documents.</p>
     <h3>Estimate Breakdown</h3>
     <div class="breakdown">
-      <div class="row"><span>Tax preparation</span><strong id="prep">$0</strong></div>
-      <div class="row"><span>Additional state return(s)</span><strong id="stateFee">$0</strong></div>
-      <div class="row"><span>City/local return(s)</span><strong id="localFee">$0</strong></div>
-      <div class="row"><strong>Estimated Total</strong><strong id="total2">$0</strong></div>
+      <div id="estimateItems"></div>
+      <div class="row breakdown-total"><strong>Estimated Total</strong><strong id="total2" class="item-amount">$0</strong></div>
     </div>
     <p>This estimate represents the expected low end based on the information entered and is <strong>not a guaranteed final price.</strong></p>
     <p>Your fee may increase for additional tax situations, complexity, missing or undisclosed information, documentation, research, or review.</p>
@@ -310,9 +313,10 @@ function startEstimate(){
   document.querySelectorAll(".stage .conditional").forEach(el=>el.classList.remove("show"));
   document.getElementById("confirmError").style.display="none";
   document.getElementById("startingPriceNotice").hidden=true;
-  for(const id of ["total","total2","prep","stateFee","localFee"]){
+  for(const id of ["total","total2"]){
     document.getElementById(id).textContent="$0";
   }
+  document.getElementById("estimateItems").replaceChildren();
   document.getElementById("normalResult").classList.remove("show");
   document.getElementById("intro").style.display="none";
   go(1);
@@ -386,6 +390,35 @@ function buildEstimatorSummary(total){
   if(selected("other") || specialSelected("unlisted")) lines.push(document.getElementById("startingPriceNotice").textContent);
   return lines.join('\n');
 }
+function formatEstimateItem(item){
+  if(item.included) return "Included";
+  return item.amount<0 ? "-"+money(-item.amount) : money(item.amount);
+}
+function renderEstimateBreakdown(items){
+  const container=document.getElementById("estimateItems");
+  container.replaceChildren();
+  items.forEach((item,index)=>{
+    const row=document.createElement("div");
+    row.className="row estimate-item";
+    const description=document.createElement("div");
+    description.className="estimate-item-label";
+    const label=document.createElement(index===0?"strong":"span");
+    label.textContent=item.label;
+    description.appendChild(label);
+    if(item.detail){
+      const detail=document.createElement("span");
+      detail.className="note estimate-item-detail";
+      detail.textContent=item.detail;
+      description.appendChild(detail);
+    }
+    const amount=document.createElement("strong");
+    amount.className="item-amount";
+    amount.textContent=formatEstimateItem(item);
+    row.appendChild(description);
+    row.appendChild(amount);
+    container.appendChild(row);
+  });
+}
 function calculate(){
   if(!document.getElementById("confirm").checked){
     document.getElementById("confirmError").style.display="block"; return;
@@ -395,39 +428,89 @@ function calculate(){
   if(!validateBusinessCounts()) return;
   const startingPriceNotice=selected("other") || specialSelected("unlisted");
 
-  let tier=1, complexity=0, adjustments=0;
+  let tier=1, complexity=0;
+  const baseReasons=new Set();
+  const complexityReasons=new Set();
+  const adjustmentItems=[];
+  function raiseTier(minimum,reason){
+    tier=Math.max(tier,minimum);
+    if(reason) baseReasons.add(reason);
+  }
+  function addComplexity(reason){
+    complexity++;
+    complexityReasons.add(reason);
+  }
+  function addAdjustment(label,amount){
+    if(amount>0) adjustmentItems.push({label,amount});
+  }
+
   const filing=val("filing"), deps=num("deps"), deduction=val("deduction");
-  if(filing==="Head of Household" || deps>0) tier=Math.max(tier,2);
-  if(deduction==="itemized") tier=3;
+  if(filing==="Head of Household") raiseTier(2,"Head of household filing status");
+  if(deps>0) raiseTier(2,"Dependents");
+  if(deduction==="itemized") raiseTier(3,"Itemized deductions");
 
-  if(selected("interest") && val("intover")==="yes"){tier=Math.max(tier,2);adjustments+=35;}
-  if(selected("dividend") && val("divover")==="yes"){tier=Math.max(tier,2);adjustments+=35;}
-  if(selected("ssa") && val("railroad")==="yes") tier=Math.max(tier,2);
-  if(selected("retirement") && val("early")==="yes") tier=Math.max(tier,2);
+  if(selected("interest") && val("intover")==="yes"){
+    raiseTier(2,"Expanded interest income reporting");
+    addAdjustment("Interest income reporting exceeding $1,500",35);
+  }
+  if(selected("dividend") && val("divover")==="yes"){
+    raiseTier(2,"Expanded dividend income reporting");
+    addAdjustment("Dividend income reporting exceeding $1,500",35);
+  }
+  if(selected("ssa") && val("railroad")==="yes") raiseTier(2,"Railroad retirement benefits");
+  if(selected("retirement") && val("early")==="yes") raiseTier(2,"Early retirement account withdrawal");
 
-  if(selected("investments")){tier=Math.max(tier,2);complexity++}
+  if(selected("investments")){
+    raiseTier(2,"Investment sales"); addComplexity("Investment sales");
+  }
   if(selected("selfemp")){
     const count=num("bizcount");
-    tier=Math.max(tier,2);
-    complexity++;
-    if(count>=2) tier=3;
-    adjustments+=Math.floor(Math.max(0,count-2)/2)*35;
+    const reason=count>=2?"Multiple self-employment income sources":"Self-employment income";
+    raiseTier(count>=2?3:2,reason);
+    addComplexity(reason);
+    addAdjustment("Additional self-employment activity preparation",Math.floor(Math.max(0,count-2)/2)*35);
   }
-  if(selected("rental")){tier=Math.max(tier,2);complexity++;if(num("rentalcount")>=2)tier=3}
-  if(selected("royalty")){tier=Math.max(tier,2);complexity++}
-  if(selected("k1")){tier=Math.max(tier,2);complexity++}
-  if(selected("gambling")) complexity++;
-  if(selected("crypto")||selected("debt")) tier=3;
+  if(selected("rental")){
+    const multiple=num("rentalcount")>=2;
+    const reason=multiple?"Multiple rental properties":"Rental property income";
+    raiseTier(multiple?3:2,reason);
+    addComplexity(reason);
+  }
+  if(selected("royalty")){
+    raiseTier(2,"Royalty income"); addComplexity("Royalty income");
+  }
+  if(selected("k1")){
+    raiseTier(2,"Schedule K-1 income"); addComplexity("Schedule K-1 income");
+  }
+  if(selected("gambling")) addComplexity("Gambling winnings");
+  if(selected("crypto")) raiseTier(3,"Cryptocurrency transactions");
+  if(selected("debt")) raiseTier(3,"Cancellation of debt");
   if(selected("farm")){
-    tier=3;
-    adjustments+=Math.max(0,num("farmcount")-1)*100;
+    raiseTier(3,"Farm income");
+    addAdjustment("Additional farm preparation",Math.max(0,num("farmcount")-1)*100);
   }
-  if(specialSelected("energy")){tier=Math.max(tier,2);adjustments+=55;}
-  if(specialSelected("cleanEnergy")){tier=Math.max(tier,2);adjustments+=100;}
-  if(specialSelected("foreign")){tier=3;adjustments+=175;}
-  if(document.getElementById("childcare").checked || document.getElementById("education").checked || document.getElementById("marketplace").checked) tier=Math.max(tier,2);
-  if(document.getElementById("soldhome").checked && val("homesale1099")==="yes"){tier=Math.max(tier,2);complexity++}
-  if(complexity>=2) tier=3;
+  if(specialSelected("energy")){
+    raiseTier(2,"Energy-efficient home improvements");
+    addAdjustment("Energy-efficient home improvement credit preparation",55);
+  }
+  if(specialSelected("cleanEnergy")){
+    raiseTier(2,"Residential clean energy");
+    addAdjustment("Residential clean energy credit preparation",100);
+  }
+  if(specialSelected("foreign")){
+    raiseTier(3,"Foreign income or financial reporting");
+    addAdjustment("Foreign income or financial reporting preparation",175);
+  }
+  if(document.getElementById("childcare").checked) raiseTier(2,"Childcare expenses");
+  if(document.getElementById("education").checked) raiseTier(2,"Education expenses");
+  if(document.getElementById("marketplace").checked) raiseTier(2,"Marketplace health insurance");
+  if(document.getElementById("soldhome").checked && val("homesale1099")==="yes"){
+    raiseTier(2,"Home sale reporting"); addComplexity("Home sale reporting");
+  }
+  if(complexity>=2){
+    tier=3;
+    complexityReasons.forEach(reason=>baseReasons.add(reason));
+  }
 
   // Combined qualifying documents: $35 per complete group of three, regardless of tier. Each 5+ field continues to count as five.
   let forms=0;
@@ -440,31 +523,49 @@ function calculate(){
   if(selected("gambling")) forms+=num("wgcount");
 
   const qtyAdd=Math.floor(forms/3)*35;
+  if(qtyAdd>0) adjustmentItems.unshift({label:"Additional income document processing",amount:qtyAdd});
 
   const basePrep=tier===1?100:tier===2?175:250;
-  const prep=Math.min(450,basePrep+qtyAdd+adjustments);
+  const baseLabel=tier===1?"Standard individual tax preparation":tier===2?"Expanded individual tax preparation":"Complex individual tax preparation";
+  const baseDetail=baseReasons.size?"Return factors: "+Array.from(baseReasons).join("; "):"";
+  const items=[{label:baseLabel,amount:basePrep,detail:baseDetail},...adjustmentItems];
+  const uncappedPrep=basePrep+adjustmentItems.reduce((sum,item)=>sum+item.amount,0);
+  const prep=Math.min(450,uncappedPrep);
+  if(uncappedPrep>prep){
+    items.push({label:"Preparation estimate cap adjustment",amount:prep-uncappedPrep});
+  }
 
   // States: one reciprocal wage state is included with the home state.
   // Additional/nonreciprocal states are $40 each.
+  const hs=val("homeState");
+  items.push({label:"Home state tax return (if required)",detail:hs||"",amount:0,included:true});
   let stateFee=0;
+  const paidStates=[];
   if(val("otherStateYes")==="yes"){
-    const hs=val("homeState");
     const others=[...document.querySelectorAll(".otherState:checked")].map(x=>x.value).filter(x=>x!==hs);
     let freeReciprocalUsed=false;
     others.forEach(s=>{
-      if(reciprocalPairs.has(pair(hs,s)) && !freeReciprocalUsed){freeReciprocalUsed=true;}
-      else stateFee+=40;
+      if(reciprocalPairs.has(pair(hs,s)) && !freeReciprocalUsed){
+        freeReciprocalUsed=true;
+        items.push({label:"Reciprocal wage state tax return (if required)",detail:s,amount:0,included:true});
+      }else{
+        stateFee+=40;
+        paidStates.push(s);
+      }
     });
   }
+  if(stateFee>0) items.push({label:"Additional state tax return"+(paidStates.length>1?"s":""),detail:paidStates.join(", "),amount:stateFee});
 
   let localFee=0;
   if(val("localNeed")==="yes") localFee=num("localCount")*25;
+  if(localFee>0) items.push({label:"City or local income tax return"+(num("localCount")>1?"s":""),amount:localFee});
 
   const total=prep+stateFee+localFee;
+  const itemizedSummary=items.map(item=>item.label+": "+formatEstimateItem(item)+(item.detail?" ("+item.detail+")":"")).join("\n");
   const estimateData={
     total: money(total),
     internalCalculatedEstimate: money(total),
-    summary: buildEstimatorSummary(total),
+    summary: buildEstimatorSummary(total)+"\n\nItemized estimate:\n"+itemizedSummary+"\nEstimated total: "+money(total),
     manualReview: false,
     clientFacingResult: money(total),
     created: new Date().toISOString()
@@ -472,9 +573,7 @@ function calculate(){
   sessionStorage.setItem('ltTaxEstimate', JSON.stringify(estimateData));
 
   document.getElementById("startingPriceNotice").hidden=!startingPriceNotice;
-  document.getElementById("prep").textContent=money(prep);
-  document.getElementById("stateFee").textContent=money(stateFee);
-  document.getElementById("localFee").textContent=money(localFee);
+  renderEstimateBreakdown(items);
   document.getElementById("total").textContent=money(total);
   document.getElementById("total2").textContent=money(total);
   document.querySelectorAll(".stage").forEach(x=>x.classList.remove("active"));
