@@ -133,14 +133,14 @@ footer a{color:white}
     <div id="c-retirement" class="conditional grid"><div><label>How many 1099-R forms?</label><select id="rcount"><option>1</option><option>2</option><option>3</option><option>4</option><option value="5">5+</option></select></div><div><label>Any early withdrawal?</label><select id="early"><option value="no">No</option><option value="yes">Yes</option><option value="unsure">Unsure</option></select></div></div>
     <div id="c-unemployment" class="conditional"><label>How many 1099-G unemployment forms?</label><select id="gcount"><option>1</option><option>2</option><option>3</option><option>4</option><option value="5">5+</option></select></div>
     <div id="c-selfemp" class="conditional">
-      <label for="bizcount">How many different businesses, side gigs, or independent contractor activities did you earn income from?</label>
+      <label for="bizcount">How many separate businesses, side gigs, or sources of self-employment income did you have?</label>
       <div id="bizcountHelp" class="note">
-        <p>Count each separate business activity, even if you operate under your own name or do not have a registered business. Multiple 1099s from the same activity count as one activity.</p>
+        <p>Include income earned through your own business, independent contracting, gig platforms and other self-employment work, even if you did not receive a tax document.</p>
         <strong>Examples:</strong>
         <ul>
-          <li>Driving for Uber and Lyft — 1 activity.</li>
-          <li>Driving for Uber and providing landscaping services — 2 activities.</li>
-          <li>House cleaning, photography and selling handmade products — 3 activities.</li>
+          <li>One landscaping business serving multiple customers — 1.</li>
+          <li>Driving for Uber and Lyft, with separate earnings statements — 2.</li>
+          <li>Owning a business and earning independent contractor income from four unrelated sources — 5.</li>
         </ul>
       </div>
       <input type="number" id="bizcount" min="1" step="1" value="1" required aria-describedby="bizcountHelp">
