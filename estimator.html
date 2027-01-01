@@ -132,7 +132,20 @@ footer a{color:white}
     <div id="c-ssa" class="conditional grid"><div><label>How many SSA-1099 forms?</label><select id="ssacount"><option>1</option><option>2</option><option>3</option><option>4</option><option value="5">5+</option></select></div><div><label>Railroad Retirement?</label><select id="railroad"><option value="no">No</option><option value="yes">Yes</option><option value="unsure">Unsure</option></select></div></div>
     <div id="c-retirement" class="conditional grid"><div><label>How many 1099-R forms?</label><select id="rcount"><option>1</option><option>2</option><option>3</option><option>4</option><option value="5">5+</option></select></div><div><label>Any early withdrawal?</label><select id="early"><option value="no">No</option><option value="yes">Yes</option><option value="unsure">Unsure</option></select></div></div>
     <div id="c-unemployment" class="conditional"><label>How many 1099-G unemployment forms?</label><select id="gcount"><option>1</option><option>2</option><option>3</option><option>4</option><option value="5">5+</option></select></div>
-    <div id="c-selfemp" class="conditional grid"><div><label for="bizcount">How many separate businesses or self-employment activities (Schedule C)?</label><input type="number" id="bizcount" min="1" step="1" value="1" required></div><div><label>How many 1099-NEC/MISC forms?</label><select id="neccount"><option value="0">0</option><option>1</option><option>2</option><option>3</option><option>4</option><option value="5">5+</option></select></div></div>
+    <div id="c-selfemp" class="conditional">
+      <label for="bizcount">How many different businesses, side gigs, or independent contractor activities did you earn income from?</label>
+      <div id="bizcountHelp" class="note">
+        <p>Count each separate business activity, even if you operate under your own name or do not have a registered business. Multiple 1099s from the same activity count as one activity.</p>
+        <strong>Examples:</strong>
+        <ul>
+          <li>Driving for Uber and Lyft — 1 activity.</li>
+          <li>Driving for Uber and providing landscaping services — 2 activities.</li>
+          <li>House cleaning, photography and selling handmade products — 3 activities.</li>
+        </ul>
+      </div>
+      <input type="number" id="bizcount" min="1" step="1" value="1" required aria-describedby="bizcountHelp">
+      <div class="field"><label for="neccount">How many 1099-NEC/MISC forms?</label><select id="neccount"><option value="0">0</option><option>1</option><option>2</option><option>3</option><option>4</option><option value="5">5+</option></select></div>
+    </div>
     <div id="c-farm" class="conditional"><label for="farmcount">How many separate farms (Schedule F)?</label><input type="number" id="farmcount" min="1" step="1" value="1" required></div>
     <div id="c-rental" class="conditional"><label>How many rental properties?</label><select id="rentalcount"><option value="1">1</option><option value="2">2+</option></select></div>
     <div id="c-k1" class="conditional"><label>How many K-1s?</label><select id="k1count"><option value="1">1</option><option value="2">2</option><option value="3">3+</option></select></div>
@@ -225,13 +238,12 @@ footer a{color:white}
     <p>Your fee may increase for additional tax situations, complexity, missing or undisclosed information, documentation, research, or review.</p>
     <p>Returns requiring more than 2 hours of preparation may incur additional preparation fees at <strong>$50 per hour, prorated in 15-minute increments ($12.50 per 15 minutes).</strong></p>
     <p>If information is expected to significantly change your estimate, LT Tax Co. will discuss the price change before additional work is completed.</p>
-    <div id="portalQuestion" style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border)">
-      <h3>Do you want to request a client portal?</h3>
-      <div class="controls" style="justify-content:flex-start">
-        <button class="btn primary" type="button" onclick="requestPortal()">Yes</button>
-        <button class="btn secondary" type="button" onclick="declinePortal()">No</button>
+    <div id="resultActions" style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border)">
+      <div class="controls" style="justify-content:flex-start;margin-top:0">
+        <a class="btn primary" href="new-client.html">Set up New Client portal</a>
+        <button class="btn secondary" type="button" onclick="startEstimate()">Get another estimate</button>
+        <a class="btn primary" href="book-appointment.html">Book an appointment</a>
       </div>
-      <p id="portalNoMessage" style="display:none;margin-top:20px;font-weight:700">Not a problem! Shopping around is smart! We hope to see you back here again. :)</p>
     </div>
   </div>
 
@@ -281,7 +293,30 @@ function showSpecialText(){document.getElementById("specialTextWrap").classList.
 function toggleSold(){document.getElementById("soldExtra").classList.toggle("show",document.getElementById("soldhome").checked);}
 function toggleStates(){document.getElementById("stateExtra").classList.toggle("show",document.getElementById("otherStateYes").value==="yes");}
 function toggleLocal(){document.getElementById("localExtra").classList.toggle("show",document.getElementById("localNeed").value==="yes");}
-function startEstimate(){sessionStorage.removeItem("ltTaxEstimate");document.getElementById("intro").style.display="none";go(1);}
+function startEstimate(){
+  // Every estimate starts from the original unanswered/default state.
+  sessionStorage.removeItem("ltTaxEstimate");
+  document.querySelectorAll(".stage input, .stage textarea, .stage select").forEach(el=>{
+    el.setCustomValidity("");
+    if(el.tagName==="SELECT"){
+      const defaultIndex=Array.from(el.options).findIndex(option=>option.defaultSelected);
+      el.selectedIndex=defaultIndex>=0?defaultIndex:0;
+    }else if(el.type==="checkbox" || el.type==="radio"){
+      el.checked=el.defaultChecked;
+    }else{
+      el.value=el.defaultValue;
+    }
+  });
+  document.querySelectorAll(".stage .conditional").forEach(el=>el.classList.remove("show"));
+  document.getElementById("confirmError").style.display="none";
+  document.getElementById("startingPriceNotice").hidden=true;
+  for(const id of ["total","total2","prep","stateFee","localFee"]){
+    document.getElementById(id).textContent="$0";
+  }
+  document.getElementById("normalResult").classList.remove("show");
+  document.getElementById("intro").style.display="none";
+  go(1);
+}
 function go(n){
   if(n===3 && document.getElementById("s2").classList.contains("active") && !validateBusinessCounts()) return;
   document.querySelectorAll(".stage").forEach(x=>x.classList.remove("active"));
@@ -351,8 +386,6 @@ function buildEstimatorSummary(total){
   if(selected("other") || specialSelected("unlisted")) lines.push(document.getElementById("startingPriceNotice").textContent);
   return lines.join('\n');
 }
-function requestPortal(){ window.location.href='new-client.html'; }
-function declinePortal(){ document.getElementById('portalNoMessage').style.display='block'; }
 function calculate(){
   if(!document.getElementById("confirm").checked){
     document.getElementById("confirmError").style.display="block"; return;
@@ -378,7 +411,7 @@ function calculate(){
     tier=Math.max(tier,2);
     complexity++;
     if(count>=2) tier=3;
-    adjustments+=Math.max(0,count-2)*35;
+    adjustments+=Math.floor(Math.max(0,count-2)/2)*35;
   }
   if(selected("rental")){tier=Math.max(tier,2);complexity++;if(num("rentalcount")>=2)tier=3}
   if(selected("royalty")){tier=Math.max(tier,2);complexity++}
