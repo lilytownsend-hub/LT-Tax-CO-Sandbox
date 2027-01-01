@@ -1,10 +1,9 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Individual Tax Preparation Cost Estimator | LT Tax Co.</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Your Tax Prep Estimate | LT Tax Co.</title>
 <style>
 :root{
   --burgundy:#5A0E1E; --burgundy-dark:#3f0914; --charcoal:#2E2E2E;
@@ -46,7 +45,9 @@ textarea{min-height:100px;resize:vertical}
 .note{font-size:.92rem;color:#5c5651}
 .result{display:none;margin-top:28px;padding:32px;background:var(--white);border-top:4px solid var(--burgundy)}
 .result.show{display:block}
-.total{font-family:Georgia,"Times New Roman",serif;color:var(--burgundy);font-size:3.6rem;line-height:1;margin:12px 0 25px}
+.total{font-family:Georgia,"Times New Roman",serif;color:var(--burgundy);font-size:clamp(2rem,6vw,3.6rem);line-height:1;margin:12px 0 25px}
+.starting-price-notice{line-height:1.15;overflow-wrap:break-word}
+.starting-price-notice[hidden]{display:none}
 .breakdown{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:15px 0;margin:20px 0}
 .row{display:flex;justify-content:space-between;gap:20px;padding:5px 0}
 .error{display:none;color:#7a081c;font-weight:700;margin-top:16px}
@@ -60,224 +61,186 @@ footer a{color:white}
   .stage{padding:22px}
 }
 </style>
-<style id="lt-logo-trademark">
-/* Responsive trademark marks for the two parts of the existing logo.
-   The original logo image is preserved without modification. */
-.brand:has(> img[src="logo-horizontal.png"]){position:relative;display:inline-block;line-height:0;flex-shrink:0}
-.brand:has(> img[src="logo-horizontal.png"])::before,
-.brand:has(> img[src="logo-horizontal.png"])::after{
-  position:absolute;z-index:1;content:"™";font-family:Arial,Helvetica,sans-serif;
-  font-size:clamp(6px, .75vw, 10px);font-weight:700;line-height:1;
-  color:#5A0E1E;pointer-events:none;
-}
-.brand:has(> img[src="logo-horizontal.png"])::before{left:40%;top:26%}
-.brand:has(> img[src="logo-horizontal.png"])::after{left:92%;top:35%}
-</style>
-<meta name="description" content="Estimate the cost of individual income tax preparation for wages, dependents, self-employment, side gigs and other tax situations with LT Tax Co. in Janesville."/><meta content="index, follow" name="robots"/><link href="https://lttaxco.com/estimator.html" rel="canonical"/><meta property="og:title" content="Individual Tax Preparation Cost Estimator | LT Tax Co."/><meta property="og:description" content="Estimate the cost of individual income tax preparation for wages, dependents, self-employment, side gigs and other tax situations with LT Tax Co. in Janesville."/><meta content="website" property="og:type"/><meta content="https://lttaxco.com/estimator.html" property="og:url"/><meta property="og:image" content="https://lttaxco.com/logo-horizontal.png"/>
-<meta property="og:image:alt" content="LT Tax Co. logo"/>
-<meta name="twitter:card" content="summary_large_image"/>
-<link rel="stylesheet" href="lt-seo.css"/>
-
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://lttaxco.com/estimator.html#webpage","url":"https://lttaxco.com/estimator.html","name":"Individual Tax Preparation Cost Estimator | LT Tax Co.","description":"Estimate the cost of individual income tax preparation for wages, dependents, self-employment, side gigs and other tax situations with LT Tax Co. in Janesville.","isPartOf":{"@id":"https://lttaxco.com/#website"},"publisher":{"@id":"https://lttaxco.com/#business"},"inLanguage":"en-US","breadcrumb":{"@id":"https://lttaxco.com/estimator.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://lttaxco.com/estimator.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://lttaxco.com/"},{"@type":"ListItem","position":2,"name":"Get Your Tax Prep Estimate","item":"https://lttaxco.com/estimator.html"}]}]}</script>
-<meta property="og:site_name" content="LT Tax Co."/>
-<meta property="og:locale" content="en_US"/>
-<meta property="og:image:width" content="1774"/>
-<meta property="og:image:height" content="887"/>
-<meta property="og:image:type" content="image/png"/>
-<meta name="twitter:title" content="Individual Tax Preparation Cost Estimator | LT Tax Co."/>
-<meta name="twitter:description" content="Estimate the cost of individual income tax preparation for wages, dependents, self-employment, side gigs and other tax situations with LT Tax Co. in Janesville."/>
-<meta name="twitter:image" content="https://lttaxco.com/logo-horizontal.png"/>
-<meta name="twitter:image:alt" content="LT Tax Co. logo"/>
-<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png"/>
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"/>
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
 </head>
 <body>
 <header>
-<div class="wrap nav">
-<a aria-label="LT Tax Co. home" class="brand" href="index.html"><img alt="LT Tax Co." src="logo-horizontal.png"/></a>
-<nav><a href="index.html">Back to Home</a><a href="faq.html">FAQ</a></nav>
-</div>
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="LT Tax Co. home"><img src="logo-horizontal.png" alt="LT Tax Co."></a>
+    <nav><a href="index.html">Back to Home</a></nav>
+  </div>
 </header>
+
 <main>
 <div class="wrap">
-<div id="intro">
-<div class="eyebrow">LT Tax Co.</div>
-<h1>Get Your Tax Prep Estimate</h1>
-<p class="lead">Answer a few questions about your expected tax return to get an estimated preparation fee from LT Tax Co.</p>
-<p>Your estimate is based on the information you provide and is calculated using the <strong>low end of the expected preparation cost</strong>. It is intended to give you an idea of what your tax preparation may cost before getting started.</p>
-<div class="warning"><strong>This estimate is not a guaranteed final price.</strong><br/><br/>
-      Your final fee may be higher if your return requires additional complexity, research or review, missing documentation or information must be obtained, or additional tax situations are identified during preparation.<br/><br/>
+  <div id="intro">
+    <div class="eyebrow">LT Tax Co.</div>
+    <h1>Get Your Tax Prep Estimate</h1>
+    <p class="lead">Answer a few questions about your expected tax return to get an estimated preparation fee from LT Tax Co.</p>
+    <p>Your estimate is based on the information you provide and is calculated using the <strong>low end of the expected preparation cost</strong>. It is intended to give you an idea of what your tax preparation may cost before getting started.</p>
+    <div class="warning"><strong>This estimate is not a guaranteed final price.</strong><br><br>
+      Your final fee may be higher if your return requires additional complexity, research or review, missing documentation or information must be obtained, or additional tax situations are identified during preparation.<br><br>
       Returns requiring more than 2 hours of preparation may incur additional preparation fees at <strong>$50 per hour, prorated in 15-minute increments ($12.50 per 15 minutes).</strong>
-</div>
-<p>For the most accurate estimate, please include <strong>all income sources, tax documents, and tax situations you expect to report</strong>, even if you're unsure whether something affects your taxes.</p>
-<div class="warning" role="note"><strong>Peak Season Pricing Notice</strong><p>An additional $35 preparation fee applies to tax returns submitted between April 1 and April 15. This fee reflects increased demand and limited preparation availability as the filing deadline approaches.</p><p>We encourage clients to submit their tax documents early to avoid this additional fee.</p></div>
-<button class="btn primary" onclick="startEstimate()">Start My Tax Prep Estimate</button>
-</div>
-<section class="stage" id="s1">
-<h2>About Your Return</h2>
-<p>Let's start with a few basics about the tax return you expect to file.</p>
-<div class="grid">
-<div class="field"><label for="filing">Expected filing status</label>
-<select id="filing"><option value="">Choose one</option><option>Single</option><option>Married Filing Jointly</option><option>Married Filing Separately</option><option>Head of Household</option><option>Qualifying Surviving Spouse</option><option>Unsure</option></select>
-</div>
-<div class="field"><label for="deps">Dependents</label>
-<select id="deps"><option value="">Choose one</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4+</option></select>
-</div>
-<div class="field"><label for="deduction">Expected deduction</label>
-<select id="deduction"><option value="">Choose one</option><option value="standard">Standard deduction</option><option value="itemized">Itemized deductions</option><option value="unsure">Unsure</option></select>
-<div class="note">If you're unsure, this estimate assumes the standard deduction. Your final fee may change if itemizing is appropriate.</div>
-</div>
-</div>
-<div class="controls"><span></span><button class="btn primary" onclick="go(2)">Continue</button></div>
-</section>
-<section class="stage" id="s2">
-<h2>Your Income</h2>
-<p>Which types of income do you expect to report? Select everything that applies.</p>
-<div class="checks" id="incomeChecks">
-<label class="check"><input data-inc="w2" type="checkbox"/>W-2 employment income</label>
-<label class="check"><input data-inc="interest" type="checkbox"/>Interest income</label>
-<label class="check"><input data-inc="dividend" type="checkbox"/>Dividend income</label>
-<label class="check"><input data-inc="ssa" type="checkbox"/>Social Security benefits</label>
-<label class="check"><input data-inc="retirement" type="checkbox"/>Retirement or pension distributions</label>
-<label class="check"><input data-inc="unemployment" type="checkbox"/>Unemployment income</label>
-<label class="check"><input data-inc="investments" type="checkbox"/>Investments I sold</label>
-<label class="check"><input data-inc="selfemp" type="checkbox"/>Self-employment or side-gig income</label>
-<label class="check"><input data-inc="rental" type="checkbox"/>Rental property income</label>
-<label class="check"><input data-inc="royalty" type="checkbox"/>Royalty income</label>
-<label class="check"><input data-inc="k1" type="checkbox"/>K-1 income</label>
-<label class="check"><input data-inc="gambling" type="checkbox"/>Gambling winnings</label>
-<label class="check"><input data-inc="crypto" type="checkbox"/>Cryptocurrency transactions</label>
-<label class="check"><input data-inc="farm" type="checkbox"/>Farm income</label>
-<label class="check"><input data-inc="debt" type="checkbox"/>Cancellation of debt</label>
-<label class="check"><input data-inc="other" type="checkbox"/>Other income or tax document not listed</label>
-</div>
-<p class="note"><strong>Don't leave something out just because you're unsure whether it's taxable.</strong> Select anything you expect to receive or report, and we'll account for it in your estimate.</p>
-<div class="conditional" id="c-w2"><label>How many W-2s?</label><select id="w2count"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5+</option></select></div>
-<div class="conditional grid" id="c-interest"><div><label>How many 1099-INT forms?</label><select id="intcount"><option>1</option><option>2</option><option>3</option><option>4</option><option value="5">5+</option></select></div><div><label>Is total interest over $1,500?</label><select id="intover"><option value="no">No</option><option value="yes">Yes</option><option value="unsure">Unsure</option></select></div></div>
-<div class="conditional grid" id="c-dividend"><div><label>How many 1099-DIV forms?</label><select id="divcount"><option>1</option><option>2</option><option>3</option><option>4</option><option value="5">5+</option></select></div><div><label>Are total dividends over $1,500?</label><select id="divover"><option value="no">No</option><option value="yes">Yes</option><option value="unsure">Unsure</option></select></div></div>
-<div class="conditional grid" id="c-ssa"><div><label>How many SSA-1099 forms?</label><select id="ssacount"><option>1</option><option>2</option><option>3</option><option>4</option><option value="5">5+</option></select></div><div><label>Railroad Retirement?</label><select id="railroad"><option value="no">No</option><option value="yes">Yes</option><option value="unsure">Unsure</option></select></div></div>
-<div class="conditional grid" id="c-retirement"><div><label>How many 1099-R forms?</label><select id="rcount"><option>1</option><option>2</option><option>3</option><option>4</option><option value="5">5+</option></select></div><div><label>Any early withdrawal?</label><select id="early"><option value="no">No</option><option value="yes">Yes</option><option value="unsure">Unsure</option></select></div></div>
-<div class="conditional" id="c-unemployment"><label>How many 1099-G unemployment forms?</label><select id="gcount"><option>1</option><option>2</option><option>3</option><option>4</option><option value="5">5+</option></select></div>
-<div class="conditional grid" id="c-selfemp"><div><label>How many separate businesses or self-employment activities?</label><select id="bizcount"><option value="1">1</option><option value="2">2+</option></select></div><div><label>How many 1099-NEC/MISC forms?</label><select id="neccount"><option value="0">0</option><option>1</option><option>2</option><option>3</option><option>4</option><option value="5">5+</option></select></div></div>
-<div class="conditional" id="c-rental"><label>How many rental properties?</label><select id="rentalcount"><option value="1">1</option><option value="2">2+</option></select></div>
-<div class="conditional" id="c-k1"><label>How many K-1s?</label><select id="k1count"><option value="1">1</option><option value="2">2</option><option value="3">3+</option></select></div>
-<div class="conditional" id="c-gambling"><label>How many W-2G forms?</label><select id="wgcount"><option>1</option><option>2</option><option>3</option><option>4</option><option value="5">5+</option></select></div>
-<div class="conditional" id="c-other"><label>Briefly describe the income or document</label><textarea id="othertext"></textarea></div>
-<div class="controls"><button class="btn secondary" onclick="go(1)">Back</button><button class="btn primary" onclick="go(3)">Continue</button></div>
-</section>
-<section class="stage" id="s3">
-<h2>Credits &amp; Other Tax Situations</h2>
-<p>Select everything that applies.</p>
-<div class="checks">
-<label class="check"><input id="childcare" type="checkbox"/>Childcare expenses</label>
-<label class="check"><input id="education" type="checkbox"/>College or other qualifying education expenses</label>
-<label class="check"><input id="studentloan" type="checkbox"/>Student loan interest</label>
-<label class="check"><input id="hsa" type="checkbox"/>HSA contributions or distributions</label>
-<label class="check"><input id="marketplace" type="checkbox"/>Marketplace health insurance</label>
-<label class="check"><input id="boughthome" type="checkbox"/>I bought a home</label>
-<label class="check"><input id="soldhome" onchange="toggleSold()" type="checkbox"/>I sold my primary home</label>
-<label class="check"><input id="estimated" type="checkbox"/>I made estimated tax payments</label>
-</div>
-<div class="conditional" id="soldExtra"><label>Do you expect to receive Form 1099-S for the home sale?</label><select id="homesale1099"><option value="no">No</option><option value="yes">Yes</option><option value="unsure">Unsure</option></select></div>
-<div class="controls"><button class="btn secondary" onclick="go(2)">Back</button><button class="btn primary" onclick="go(4)">Continue</button></div>
-</section>
-<section class="stage" id="s4">
-<h2>State &amp; Local Returns</h2>
-<div class="field"><label for="homeState">Home state</label>
-<select id="homeState"><option value="">Choose one</option></select>
-</div>
-<div class="field"><label for="otherStates">Did you earn employee wages in any other states?</label>
-<select id="otherStateYes" onchange="toggleStates()"><option value="no">No</option><option value="yes">Yes</option><option value="unsure">Unsure</option></select>
-</div>
-<div class="conditional" id="stateExtra">
-<label>Select the other state(s)</label>
-<div class="checks" id="stateChecks"></div>
-<p class="note">Reciprocity affects employee wage income only. Other out-of-state income may require individual review.</p>
-</div>
-<div class="field"><label>Do you expect to need a city or local income tax return?</label>
-<select id="localNeed" onchange="toggleLocal()"><option value="no">No</option><option value="yes">Yes</option><option value="unsure">Unsure</option></select>
-</div>
-<div class="conditional" id="localExtra"><label>How many city/local returns?</label><select id="localCount"><option value="1">1</option><option value="2">2</option><option value="3">3+</option></select></div>
-<div class="controls"><button class="btn secondary" onclick="go(3)">Back</button><button class="btn primary" onclick="go(5)">Continue</button></div>
-</section>
-<section class="stage" id="s5">
-<h2>Special Circumstances</h2>
-<p>Do any of the following apply?</p>
-<div class="checks">
-<label class="check"><input class="special" type="checkbox" value="energy"/>Energy-efficient home improvements or residential clean energy expenses</label>
-<label class="check"><input class="special" type="checkbox" value="foreign"/>Foreign income, foreign accounts, or foreign tax reporting</label>
-<label class="check"><input class="special" type="checkbox" value="unlisted"/>Another tax situation that wasn't covered in this estimator</label>
-<label class="check"><input id="specialNone" type="checkbox"/>None of these</label>
-</div>
-<div class="conditional" id="specialTextWrap"><label>Briefly explain</label><textarea id="specialText"></textarea></div>
-<p class="note">Some situations require individual review before an accurate price can be estimated.</p>
-<div class="controls"><button class="btn secondary" onclick="go(4)">Back</button><button class="btn primary" onclick="go(6)">Continue</button></div>
-</section>
-<section class="stage" id="s6">
-<h2>Almost Done</h2>
-<div class="field"><label>Will you have all tax documents and supporting information available when you complete intake?</label>
-<select id="docsReady"><option value="yes">Yes</option><option value="no">No</option><option value="unsure">Unsure</option></select>
-<p class="note">Complete information helps keep your fee within the estimated range. Additional fees may apply for missing information, follow-up, research, or review.</p>
-</div>
-<div class="conditional" id="bizReadyWrap">
-<label>Will your business income, expenses, mileage/vehicle information, and supporting records be ready?</label>
-<select id="bizReady"><option value="yes">Yes</option><option value="no">No</option><option value="unsure">Unsure</option></select>
-</div>
-<label class="check" style="margin-top:24px"><input id="confirm" type="checkbox"/>I confirm that I have included all income sources, tax documents, and tax situations that I currently expect to report.</label>
-<p class="note">Leaving out information may result in an inaccurate estimate or a different final fee.</p>
-<div class="error" id="confirmError">Please confirm that you've included everything you currently expect to report.</div>
-<div class="controls"><button class="btn secondary" onclick="go(5)">Back</button><button class="btn primary" onclick="calculate()">Calculate My Tax Prep Estimate</button></div>
-</section>
-<div class="result" id="normalResult">
-<div class="eyebrow">Your Estimated Tax Preparation Fee</div>
-<div class="total" id="total">$0</div>
-<h3>Estimate Breakdown</h3>
-<div class="breakdown">
-<div class="row"><span>Tax preparation</span><strong id="prep">$0</strong></div>
-<div class="row"><span>Additional state return(s)</span><strong id="stateFee">$0</strong></div>
-<div class="row"><span>City/local return(s)</span><strong id="localFee">$0</strong></div>
-<div class="row"><strong>Estimated Total</strong><strong id="total2">$0</strong></div>
-</div>
-<p>This estimate represents the expected low end based on the information entered and is <strong>not a guaranteed final price.</strong></p>
-<p>Your fee may increase for additional tax situations, complexity, missing or undisclosed information, documentation, research, or review.</p>
-<p>Returns requiring more than 2 hours of preparation may incur additional preparation fees at <strong>$50 per hour, prorated in 15-minute increments ($12.50 per 15 minutes).</strong></p>
-<p>If information is expected to significantly change your estimate, LT Tax Co. will discuss the price change before additional work is completed.</p>
-<div id="portalQuestion" style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border)">
-<h3>Do you want to request a client portal?</h3>
-<div class="controls" style="justify-content:flex-start">
-<button class="btn primary" onclick="requestPortal()" type="button">Yes</button>
-<button class="btn secondary" onclick="declinePortal()" type="button">No</button>
-</div>
-<p id="portalNoMessage" style="display:none;margin-top:20px;font-weight:700">Not a problem! Shopping around is smart! We hope to see you back here again. :)</p>
-</div>
-</div>
-<div class="result" id="manualResult">
-<h2>Let's Take a Closer Look</h2>
-<p>Based on the information entered, your situation may require additional review before an accurate preparation fee can be estimated. Rather than give you an inaccurate estimate, LT Tax Co. can review your situation individually.</p>
-<div id="manualRequestQuestion" style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border)">
-<h3>Do you want to send your estimate request to LT Tax Co. and have a professional reach out to you?</h3>
-<div class="controls" style="justify-content:flex-start">
-<button class="btn primary" onclick="requestManualReview()" type="button">Yes</button>
-<button class="btn secondary" onclick="declineManualReview()" type="button">No</button>
-</div>
-<p id="manualNoMessage" style="display:none;margin-top:20px;font-weight:700">Not a problem! Shopping around is smart! We hope to see you back here again. :)</p>
-</div>
-</div>
+    </div>
+    <p>For the most accurate estimate, please include <strong>all income sources, tax documents, and tax situations you expect to report</strong>, even if you're unsure whether something affects your taxes.</p>
+    <button class="btn primary" onclick="startEstimate()">Start My Tax Prep Estimate</button>
+  </div>
+
+  <section class="stage" id="s1">
+    <h2>About Your Return</h2>
+    <p>Let's start with a few basics about the tax return you expect to file.</p>
+    <div class="grid">
+      <div class="field"><label for="filing">Expected filing status</label>
+        <select id="filing"><option value="">Choose one</option><option>Single</option><option>Married Filing Jointly</option><option>Married Filing Separately</option><option>Head of Household</option><option>Qualifying Surviving Spouse</option><option>Unsure</option></select>
+      </div>
+      <div class="field"><label for="deps">Dependents</label>
+        <select id="deps"><option value="">Choose one</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4+</option></select>
+      </div>
+      <div class="field"><label for="deduction">Expected deduction</label>
+        <select id="deduction"><option value="">Choose one</option><option value="standard">Standard deduction</option><option value="itemized">Itemized deductions</option><option value="unsure">Unsure</option></select>
+        <div class="note">If you're unsure, this estimate assumes the standard deduction. Your final fee may change if itemizing is appropriate.</div>
+      </div>
+    </div>
+    <div class="controls"><span></span><button class="btn primary" onclick="go(2)">Continue</button></div>
+  </section>
+
+  <section class="stage" id="s2">
+    <h2>Your Income</h2>
+    <p>Which types of income do you expect to report? Select everything that applies.</p>
+    <div class="checks" id="incomeChecks">
+      <label class="check"><input type="checkbox" data-inc="w2">W-2 employment income</label>
+      <label class="check"><input type="checkbox" data-inc="interest">Interest income</label>
+      <label class="check"><input type="checkbox" data-inc="dividend">Dividend income</label>
+      <label class="check"><input type="checkbox" data-inc="ssa">Social Security benefits</label>
+      <label class="check"><input type="checkbox" data-inc="retirement">Retirement or pension distributions</label>
+      <label class="check"><input type="checkbox" data-inc="unemployment">Unemployment income</label>
+      <label class="check"><input type="checkbox" data-inc="investments">Investments I sold</label>
+      <label class="check"><input type="checkbox" data-inc="selfemp">Self-employment or side-gig income</label>
+      <label class="check"><input type="checkbox" data-inc="rental">Rental property income</label>
+      <label class="check"><input type="checkbox" data-inc="royalty">Royalty income</label>
+      <label class="check"><input type="checkbox" data-inc="k1">K-1 income</label>
+      <label class="check"><input type="checkbox" data-inc="gambling">Gambling winnings</label>
+      <label class="check"><input type="checkbox" data-inc="crypto">Cryptocurrency transactions</label>
+      <label class="check"><input type="checkbox" data-inc="farm">Farm income</label>
+      <label class="check"><input type="checkbox" data-inc="debt">Cancellation of debt</label>
+      <label class="check"><input type="checkbox" data-inc="other">Other income or tax document not listed</label>
+    </div>
+    <p class="note"><strong>Don't leave something out just because you're unsure whether it's taxable.</strong> Select anything you expect to receive or report, and we'll account for it in your estimate.</p>
+
+    <div id="c-w2" class="conditional"><label>How many W-2s?</label><select id="w2count"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5+</option></select></div>
+    <div id="c-interest" class="conditional grid"><div><label>How many 1099-INT forms?</label><select id="intcount"><option>1</option><option>2</option><option>3</option><option>4</option><option value="5">5+</option></select></div><div><label>Is total interest over $1,500?</label><select id="intover"><option value="no">No</option><option value="yes">Yes</option><option value="unsure">Unsure</option></select></div></div>
+    <div id="c-dividend" class="conditional grid"><div><label>How many 1099-DIV forms?</label><select id="divcount"><option>1</option><option>2</option><option>3</option><option>4</option><option value="5">5+</option></select></div><div><label>Are total dividends over $1,500?</label><select id="divover"><option value="no">No</option><option value="yes">Yes</option><option value="unsure">Unsure</option></select></div></div>
+    <div id="c-ssa" class="conditional grid"><div><label>How many SSA-1099 forms?</label><select id="ssacount"><option>1</option><option>2</option><option>3</option><option>4</option><option value="5">5+</option></select></div><div><label>Railroad Retirement?</label><select id="railroad"><option value="no">No</option><option value="yes">Yes</option><option value="unsure">Unsure</option></select></div></div>
+    <div id="c-retirement" class="conditional grid"><div><label>How many 1099-R forms?</label><select id="rcount"><option>1</option><option>2</option><option>3</option><option>4</option><option value="5">5+</option></select></div><div><label>Any early withdrawal?</label><select id="early"><option value="no">No</option><option value="yes">Yes</option><option value="unsure">Unsure</option></select></div></div>
+    <div id="c-unemployment" class="conditional"><label>How many 1099-G unemployment forms?</label><select id="gcount"><option>1</option><option>2</option><option>3</option><option>4</option><option value="5">5+</option></select></div>
+    <div id="c-selfemp" class="conditional grid"><div><label for="bizcount">How many separate businesses or self-employment activities (Schedule C)?</label><input type="number" id="bizcount" min="1" step="1" value="1" required></div><div><label>How many 1099-NEC/MISC forms?</label><select id="neccount"><option value="0">0</option><option>1</option><option>2</option><option>3</option><option>4</option><option value="5">5+</option></select></div></div>
+    <div id="c-farm" class="conditional"><label for="farmcount">How many separate farms (Schedule F)?</label><input type="number" id="farmcount" min="1" step="1" value="1" required></div>
+    <div id="c-rental" class="conditional"><label>How many rental properties?</label><select id="rentalcount"><option value="1">1</option><option value="2">2+</option></select></div>
+    <div id="c-k1" class="conditional"><label>How many K-1s?</label><select id="k1count"><option value="1">1</option><option value="2">2</option><option value="3">3+</option></select></div>
+    <div id="c-gambling" class="conditional"><label>How many W-2G forms?</label><select id="wgcount"><option>1</option><option>2</option><option>3</option><option>4</option><option value="5">5+</option></select></div>
+    <div id="c-other" class="conditional"><label>Briefly describe the income or document</label><textarea id="othertext"></textarea></div>
+
+    <div class="controls"><button class="btn secondary" onclick="go(1)">Back</button><button class="btn primary" onclick="go(3)">Continue</button></div>
+  </section>
+
+  <section class="stage" id="s3">
+    <h2>Credits &amp; Other Tax Situations</h2>
+    <p>Select everything that applies.</p>
+    <div class="checks">
+      <label class="check"><input type="checkbox" id="childcare">Childcare expenses</label>
+      <label class="check"><input type="checkbox" id="education">College or other qualifying education expenses</label>
+      <label class="check"><input type="checkbox" id="studentloan">Student loan interest</label>
+      <label class="check"><input type="checkbox" id="hsa">HSA contributions or distributions</label>
+      <label class="check"><input type="checkbox" id="marketplace">Marketplace health insurance</label>
+      <label class="check"><input type="checkbox" id="boughthome">I bought a home</label>
+      <label class="check"><input type="checkbox" id="soldhome" onchange="toggleSold()">I sold my primary home</label>
+      <label class="check"><input type="checkbox" id="estimated">I made estimated tax payments</label>
+    </div>
+    <div id="soldExtra" class="conditional"><label>Do you expect to receive Form 1099-S for the home sale?</label><select id="homesale1099"><option value="no">No</option><option value="yes">Yes</option><option value="unsure">Unsure</option></select></div>
+    <div class="controls"><button class="btn secondary" onclick="go(2)">Back</button><button class="btn primary" onclick="go(4)">Continue</button></div>
+  </section>
+
+  <section class="stage" id="s4">
+    <h2>State &amp; Local Returns</h2>
+    <div class="field"><label for="homeState">Home state</label>
+      <select id="homeState"><option value="">Choose one</option></select>
+    </div>
+    <div class="field"><label for="otherStates">Did you earn employee wages in any other states?</label>
+      <select id="otherStateYes" onchange="toggleStates()"><option value="no">No</option><option value="yes">Yes</option><option value="unsure">Unsure</option></select>
+    </div>
+    <div id="stateExtra" class="conditional">
+      <label>Select the other state(s)</label>
+      <div id="stateChecks" class="checks"></div>
+      <p class="note">Reciprocity affects employee wage income only. Other out-of-state income may require individual review.</p>
+    </div>
+    <div class="field"><label>Do you expect to need a city or local income tax return?</label>
+      <select id="localNeed" onchange="toggleLocal()"><option value="no">No</option><option value="yes">Yes</option><option value="unsure">Unsure</option></select>
+    </div>
+    <div id="localExtra" class="conditional"><label>How many city/local returns?</label><select id="localCount"><option value="1">1</option><option value="2">2</option><option value="3">3+</option></select></div>
+    <div class="controls"><button class="btn secondary" onclick="go(3)">Back</button><button class="btn primary" onclick="go(5)">Continue</button></div>
+  </section>
+
+  <section class="stage" id="s5">
+    <h2>Special Circumstances</h2>
+    <p>Do any of the following apply?</p>
+    <div class="checks">
+      <label class="check"><input type="checkbox" class="special" value="energy">Energy-efficient home improvements (qualifying windows, exterior doors, insulation, heat pumps, furnaces, central air conditioning, etc.)</label>
+      <label class="check"><input type="checkbox" class="special" value="cleanEnergy">Residential clean energy (solar panels, solar water heaters, battery storage, geothermal systems, etc.)</label>
+      <label class="check"><input type="checkbox" class="special" value="foreign">Foreign income, foreign accounts, or foreign tax reporting</label>
+      <label class="check"><input type="checkbox" class="special" value="unlisted">Another tax situation that wasn't covered in this estimator</label>
+      <label class="check"><input type="checkbox" id="specialNone">None of these</label>
+    </div>
+    <div id="specialTextWrap" class="conditional"><label>Briefly explain</label><textarea id="specialText"></textarea></div>
+    <p class="note">If you have another tax situation not covered here, your estimate will reflect the information you have provided and may increase after we review your documents.</p>
+    <div class="controls"><button class="btn secondary" onclick="go(4)">Back</button><button class="btn primary" onclick="go(6)">Continue</button></div>
+  </section>
+
+  <section class="stage" id="s6">
+    <h2>Almost Done</h2>
+    <div class="field"><label>Will you have all tax documents and supporting information available when you complete intake?</label>
+      <select id="docsReady"><option value="yes">Yes</option><option value="no">No</option><option value="unsure">Unsure</option></select>
+      <p class="note">Complete information helps keep your fee within the estimated range. Additional fees may apply for missing information, follow-up, research, or review.</p>
+    </div>
+    <div id="bizReadyWrap" class="conditional">
+      <label>Will your business income, expenses, mileage/vehicle information, and supporting records be ready?</label>
+      <select id="bizReady"><option value="yes">Yes</option><option value="no">No</option><option value="unsure">Unsure</option></select>
+    </div>
+    <label class="check" style="margin-top:24px"><input type="checkbox" id="confirm">I confirm that I have included all income sources, tax documents, and tax situations that I currently expect to report.</label>
+    <p class="note">Leaving out information may result in an inaccurate estimate or a different final fee.</p>
+    <div class="error" id="confirmError">Please confirm that you've included everything you currently expect to report.</div>
+    <div class="controls"><button class="btn secondary" onclick="go(5)">Back</button><button class="btn primary" onclick="calculate()">Calculate My Tax Prep Estimate</button></div>
+  </section>
+
+  <div class="result" id="normalResult">
+    <div class="eyebrow">Your Estimated Tax Preparation Fee</div>
+    <div class="total" id="total">$0</div>
+    <p class="total starting-price-notice" id="startingPriceNotice" hidden>This is your starting price. Price may go up depending on your documents.</p>
+    <h3>Estimate Breakdown</h3>
+    <div class="breakdown">
+      <div class="row"><span>Tax preparation</span><strong id="prep">$0</strong></div>
+      <div class="row"><span>Additional state return(s)</span><strong id="stateFee">$0</strong></div>
+      <div class="row"><span>City/local return(s)</span><strong id="localFee">$0</strong></div>
+      <div class="row"><strong>Estimated Total</strong><strong id="total2">$0</strong></div>
+    </div>
+    <p>This estimate represents the expected low end based on the information entered and is <strong>not a guaranteed final price.</strong></p>
+    <p>Your fee may increase for additional tax situations, complexity, missing or undisclosed information, documentation, research, or review.</p>
+    <p>Returns requiring more than 2 hours of preparation may incur additional preparation fees at <strong>$50 per hour, prorated in 15-minute increments ($12.50 per 15 minutes).</strong></p>
+    <p>If information is expected to significantly change your estimate, LT Tax Co. will discuss the price change before additional work is completed.</p>
+    <div id="portalQuestion" style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border)">
+      <h3>Do you want to request a client portal?</h3>
+      <div class="controls" style="justify-content:flex-start">
+        <button class="btn primary" type="button" onclick="requestPortal()">Yes</button>
+        <button class="btn secondary" type="button" onclick="declinePortal()">No</button>
+      </div>
+      <p id="portalNoMessage" style="display:none;margin-top:20px;font-weight:700">Not a problem! Shopping around is smart! We hope to see you back here again. :)</p>
+    </div>
+  </div>
+
+
 </div>
 </main>
-<footer><div class="wrap"><strong>LT Tax Co.</strong>   |   <a href="mailto:info@lttaxco.com">info@lttaxco.com</a></div>
-<div class="lt-social-links" aria-label="LT Tax Co. business profiles" style="text-align:center;padding:12px 16px;font-size:0.95rem;line-height:1.8;">
-  <span style="margin-right:10px;">Connect with LT Tax Co.:</span>
-  <a href="https://www.facebook.com/profile.php?id=61596042232133" target="_blank" rel="noopener noreferrer" aria-label="LT Tax Co. on Facebook" style="display:inline-block;margin:0 9px;">Facebook</a>
-  <a href="https://nextdoor.com/page/lt-tax-co-janesville-wi" target="_blank" rel="noopener noreferrer" aria-label="LT Tax Co. on Nextdoor" style="display:inline-block;margin:0 9px;">Nextdoor</a>
-  <a href="https://www.yelp.com/search?find_desc=LT+Tax+Co.&amp;find_loc=Janesville%2C+WI" target="_blank" rel="noopener noreferrer" aria-label="LT Tax Co. on Yelp" style="display:inline-block;margin:0 9px;">Yelp</a>
-  <a href="https://www.google.com/maps/search/?api=1&amp;query=LT+Tax+Co.+101+E+Milwaukee+Street+Suite+419+Janesville+WI+53545" target="_blank" rel="noopener noreferrer" aria-label="LT Tax Co. on Google" style="display:inline-block;margin:0 9px;">Google</a>
-  <a href="https://maps.apple.com/?q=LT+Tax+Co.+101+E+Milwaukee+St+Suite+419+Janesville+WI" target="_blank" rel="noopener noreferrer" aria-label="LT Tax Co. on Apple Maps" style="display:inline-block;margin:0 9px;">Apple Maps</a>
-  <a class="lt-fj-member-link" href="https://www.forwardjanesville.com/" target="_blank" rel="noopener noreferrer"><img src="forward-janesville-wordmark.webp" width="240" height="66" alt="Forward Janesville — LT Tax Co. is a member"></a>
-</div>
-<div class="lt-footer-extra"><div><strong>Areas We Serve</strong><p>Janesville, Beloit, Madison, Milton, Evansville, Edgerton, Clinton, Footville, Orfordville, Brodhead, Stoughton, Whitewater, Fort Atkinson, Delavan, Albany, Afton, Avalon, Hanover, and surrounding communities.</p><p>In-person appointments at our Janesville, Wisconsin office and virtual services nationwide, subject to state-specific requirements.</p></div><div class="lt-footer-nav"><a href="janesville-tax-services.html">Janesville Services</a><a href="knowledge-center.html">Knowledge Center</a><a href="faq.html">Frequently Asked Questions</a><a href="privacy.html">Privacy Policy</a></div></div>
-</footer>
+
+<footer><div class="wrap"><strong>LT Tax Co.</strong> &nbsp; | &nbsp; <a href="mailto:lily.townsend@lttaxco.com">lily.townsend@lttaxco.com</a></div></footer>
+
 <script>
 const states=["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"];
 
@@ -303,7 +266,7 @@ document.querySelectorAll("[data-inc]").forEach(cb=>{
   cb.addEventListener("change",()=>{
     const box=document.getElementById("c-"+cb.dataset.inc);
     if(box) box.classList.toggle("show",cb.checked);
-    document.getElementById("bizReadyWrap").classList.toggle("show",document.querySelector('[data-inc="selfemp"]').checked);
+    document.getElementById("bizReadyWrap").classList.toggle("show",selected("selfemp") || selected("farm"));
   });
 });
 document.querySelectorAll(".special").forEach(cb=>cb.addEventListener("change",()=>{
@@ -319,10 +282,31 @@ function toggleSold(){document.getElementById("soldExtra").classList.toggle("sho
 function toggleStates(){document.getElementById("stateExtra").classList.toggle("show",document.getElementById("otherStateYes").value==="yes");}
 function toggleLocal(){document.getElementById("localExtra").classList.toggle("show",document.getElementById("localNeed").value==="yes");}
 function startEstimate(){sessionStorage.removeItem("ltTaxEstimate");document.getElementById("intro").style.display="none";go(1);}
-function go(n){document.querySelectorAll(".stage").forEach(x=>x.classList.remove("active"));document.getElementById("s"+n).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}
+function go(n){
+  if(n===3 && document.getElementById("s2").classList.contains("active") && !validateBusinessCounts()) return;
+  document.querySelectorAll(".stage").forEach(x=>x.classList.remove("active"));
+  document.getElementById("s"+n).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function validateBusinessCounts(){
+  for(const [income,id] of [["selfemp","bizcount"],["farm","farmcount"]]){
+    const input=document.getElementById(id);
+    input.setCustomValidity("");
+    if(!selected(income)) continue;
+    const count=Number(input.value);
+    if(!Number.isSafeInteger(count) || count<1){
+      input.setCustomValidity("Enter a whole number of 1 or more.");
+      if(!document.getElementById("s2").classList.contains("active")) go(2);
+      input.reportValidity();
+      return false;
+    }
+  }
+  return true;
+}
 function selected(name){return document.querySelector(`[data-inc="${name}"]`)?.checked}
+function specialSelected(name){return document.querySelector(`.special[value="${name}"]`)?.checked}
 function val(id){return document.getElementById(id)?.value}
-function num(id){return parseInt(val(id)||0,10)}
+function num(id){return Number(val(id)||0)}
 function money(n){return "$"+n.toFixed(2).replace(".00","")}
 function pair(a,b){return [a,b].sort().join("|")}
 
@@ -341,13 +325,17 @@ function buildEstimatorSummary(total){
   lines.push(`Expected deduction: ${selectedText('deduction')}`);
   const incomes=[...document.querySelectorAll('[data-inc]:checked')];
   lines.push(`Income selected: ${incomes.length ? incomes.map(labelTextFor).join('; ') : 'None selected'}`);
-  const detailMap={w2:['w2count'],interest:['intcount','intover'],dividend:['divcount','divover'],ssa:['ssacount','railroad'],retirement:['rcount','early'],unemployment:['gcount'],selfemp:['bizcount','neccount'],rental:['rentalcount'],k1:['k1count'],gambling:['wgcount']};
+  const detailMap={w2:['w2count'],interest:['intcount','intover'],dividend:['divcount','divover'],ssa:['ssacount','railroad'],retirement:['rcount','early'],unemployment:['gcount'],selfemp:['bizcount','neccount'],farm:['farmcount'],rental:['rentalcount'],k1:['k1count'],gambling:['wgcount']};
   incomes.forEach(cb=>(detailMap[cb.dataset.inc]||[]).forEach(id=>{
     const el=document.getElementById(id); if(el) lines.push(`${labelTextFor(el)}: ${selectedText(id)}`);
   }));
   const situations=['childcare','education','studentloan','hsa','marketplace','boughthome','soldhome','estimated'];
   const chosen=situations.map(id=>document.getElementById(id)).filter(x=>x&&x.checked);
   lines.push(`Credits / other situations: ${chosen.length ? chosen.map(labelTextFor).join('; ') : 'None selected'}`);
+  const special=[...document.querySelectorAll(".special:checked")];
+  lines.push(`Special circumstances: ${special.length ? special.map(labelTextFor).join('; ') : 'None selected'}`);
+  if(selected('other') && val('othertext').trim()) lines.push(`Other income or documents: ${val('othertext').trim()}`);
+  if(special.length && val('specialText').trim()) lines.push(`Special circumstances details: ${val('specialText').trim()}`);
   if(document.getElementById('soldhome').checked) lines.push(`Expected Form 1099-S: ${selectedText('homesale1099')}`);
   lines.push(`Home state: ${selectedText('homeState')}`);
   lines.push(`Employee wages in other states: ${selectedText('otherStateYes')}`);
@@ -358,47 +346,57 @@ function buildEstimatorSummary(total){
   lines.push(`City/local return expected: ${selectedText('localNeed')}`);
   if(val('localNeed')==='yes') lines.push(`City/local returns: ${selectedText('localCount')}`);
   lines.push(`All documents/supporting information ready: ${selectedText('docsReady')}`);
-  if(selected('selfemp')) lines.push(`Business records ready: ${selectedText('bizReady')}`);
+  if(selected('selfemp') || selected('farm')) lines.push(`Business records ready: ${selectedText('bizReady')}`);
   lines.push(`Estimated tax preparation fee: ${money(total)}`);
+  if(selected("other") || specialSelected("unlisted")) lines.push(document.getElementById("startingPriceNotice").textContent);
   return lines.join('\n');
 }
 function requestPortal(){ window.location.href='new-client.html'; }
 function declinePortal(){ document.getElementById('portalNoMessage').style.display='block'; }
-function requestManualReview(){ window.location.href='new-client.html?manual=1'; }
-function declineManualReview(){ document.getElementById('manualNoMessage').style.display='block'; }
 function calculate(){
   if(!document.getElementById("confirm").checked){
     document.getElementById("confirmError").style.display="block"; return;
   }
   document.getElementById("confirmError").style.display="none";
 
-  // Situations intentionally routed to individual review. We still run the
-  // calculator so LT Tax Co. receives an internal comparison amount, but that
-  // amount is never presented as the client's estimate.
-  const manual = selected("other") || [...document.querySelectorAll(".special")].some(x=>x.checked);
+  if(!validateBusinessCounts()) return;
+  const startingPriceNotice=selected("other") || specialSelected("unlisted");
 
-  let tier=1, complexity=0;
+  let tier=1, complexity=0, adjustments=0;
   const filing=val("filing"), deps=num("deps"), deduction=val("deduction");
   if(filing==="Head of Household" || deps>0) tier=Math.max(tier,2);
   if(deduction==="itemized") tier=3;
 
-  if(selected("interest") && val("intover")==="yes") tier=Math.max(tier,2);
-  if(selected("dividend") && val("divover")==="yes") tier=Math.max(tier,2);
+  if(selected("interest") && val("intover")==="yes"){tier=Math.max(tier,2);adjustments+=35;}
+  if(selected("dividend") && val("divover")==="yes"){tier=Math.max(tier,2);adjustments+=35;}
   if(selected("ssa") && val("railroad")==="yes") tier=Math.max(tier,2);
   if(selected("retirement") && val("early")==="yes") tier=Math.max(tier,2);
 
   if(selected("investments")){tier=Math.max(tier,2);complexity++}
-  if(selected("selfemp")){tier=Math.max(tier,2);complexity++;if(num("bizcount")>=2)tier=3}
+  if(selected("selfemp")){
+    const count=num("bizcount");
+    tier=Math.max(tier,2);
+    complexity++;
+    if(count>=2) tier=3;
+    adjustments+=Math.max(0,count-2)*35;
+  }
   if(selected("rental")){tier=Math.max(tier,2);complexity++;if(num("rentalcount")>=2)tier=3}
   if(selected("royalty")){tier=Math.max(tier,2);complexity++}
   if(selected("k1")){tier=Math.max(tier,2);complexity++}
   if(selected("gambling")) complexity++;
-  if(selected("crypto")||selected("farm")||selected("debt")) tier=3;
+  if(selected("crypto")||selected("debt")) tier=3;
+  if(selected("farm")){
+    tier=3;
+    adjustments+=Math.max(0,num("farmcount")-1)*100;
+  }
+  if(specialSelected("energy")){tier=Math.max(tier,2);adjustments+=55;}
+  if(specialSelected("cleanEnergy")){tier=Math.max(tier,2);adjustments+=100;}
+  if(specialSelected("foreign")){tier=3;adjustments+=175;}
   if(document.getElementById("childcare").checked || document.getElementById("education").checked || document.getElementById("marketplace").checked) tier=Math.max(tier,2);
   if(document.getElementById("soldhome").checked && val("homesale1099")==="yes"){tier=Math.max(tier,2);complexity++}
   if(complexity>=2) tier=3;
 
-  // Form-count escalation uses the total expected count of qualifying income forms.
+  // Combined qualifying documents: $35 per complete group of three, regardless of tier. Each 5+ field continues to count as five.
   let forms=0;
   if(selected("w2")) forms+=num("w2count");
   if(selected("interest")) forms+=num("intcount");
@@ -408,16 +406,10 @@ function calculate(){
   if(selected("unemployment")) forms+=num("gcount");
   if(selected("gambling")) forms+=num("wgcount");
 
-  let qtyAdd=0;
-  if(tier<3){
-    if(forms>=5){tier=Math.min(3,tier+1);}
-    else if(forms>=3) qtyAdd=25;
-  } else {
-    if(forms>=3) qtyAdd=Math.floor(forms/3)*25;
-  }
+  const qtyAdd=Math.floor(forms/3)*35;
 
-  let prep = tier===1?100:tier===2?175:250;
-  prep = Math.min(350, prep+qtyAdd);
+  const basePrep=tier===1?100:tier===2?175:250;
+  const prep=Math.min(450,basePrep+qtyAdd+adjustments);
 
   // States: one reciprocal wage state is included with the home state.
   // Additional/nonreciprocal states are $40 each.
@@ -440,28 +432,20 @@ function calculate(){
     total: money(total),
     internalCalculatedEstimate: money(total),
     summary: buildEstimatorSummary(total),
-    manualReview: manual,
-    clientFacingResult: manual ? 'Manual review required' : money(total),
+    manualReview: false,
+    clientFacingResult: money(total),
     created: new Date().toISOString()
   };
   sessionStorage.setItem('ltTaxEstimate', JSON.stringify(estimateData));
 
-  if(manual){showManual();return;}
-
+  document.getElementById("startingPriceNotice").hidden=!startingPriceNotice;
   document.getElementById("prep").textContent=money(prep);
   document.getElementById("stateFee").textContent=money(stateFee);
   document.getElementById("localFee").textContent=money(localFee);
   document.getElementById("total").textContent=money(total);
   document.getElementById("total2").textContent=money(total);
   document.querySelectorAll(".stage").forEach(x=>x.classList.remove("active"));
-  document.getElementById("manualResult").classList.remove("show");
   document.getElementById("normalResult").classList.add("show");
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-function showManual(){
-  document.querySelectorAll(".stage").forEach(x=>x.classList.remove("active"));
-  document.getElementById("normalResult").classList.remove("show");
-  document.getElementById("manualResult").classList.add("show");
   window.scrollTo({top:0,behavior:"smooth"});
 }
 </script>
